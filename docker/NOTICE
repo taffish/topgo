@@ -1,0 +1,18 @@
+topGO 2.66.0 by Adrian Alexa and Jörg Rahnenführer, maintained by Federico
+Marini. LGPL. https://doi.org/10.18129/B9.bioc.topGO
+
+The original package sources, including data and examples, are in
+/opt/topgo/sources. This also includes graph (Artistic-2.0), SparseM
+(GPL >= 2), GO.db (Artistic-2.0) and Rgraphviz (EPL), including its bundled
+Graphviz and license at Rgraphviz/src/graphviz/COPYING in the source archive.
+See R.home("share") under licenses, the installed DESCRIPTION and citation()
+for each package, /opt/topgo/packages.tsv and /usr/share/doc for the base.
+
+Gene Ontology data © 1999–2026 Gene Ontology Consortium,
+https://geneontology.org/ and https://current.geneontology.org/ontology/go-basic.obo
+CC BY 4.0, including the disclaimer of warranties in section 5
+https://creativecommons.org/licenses/by/4.0/legalcode
+The Bioconductor Core Team assembled GO.db 3.24.0 using the GO source
+dated 2026-10-19 and Entrez Gene metadata. This package uses that database
+unchanged. See https://geneontology.org/docs/go-citation-policy/
+and https://doi.org/10.18129/B9.bioc.GO.db for citation and provenance.

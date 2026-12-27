@@ -1,0 +1,45 @@
+[package]
+name = "topgo"
+kind = "tool"
+version = "2.66.0"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/topgo"
+
+[command]
+name = "taf-topgo"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/topgo:2.66.0-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["bioconductor", "functional-annotation", "statistics", "visualization"]
+keywords = ["topGO", "Gene Ontology", "R", "Rscript", "Rgraphviz", "GO.db", "showSigOfNodes"]
+description = "Run topGO in R with an offline Gene Ontology database and headless graph rendering."
+
+[upstream]
+name = "topGO"
+type = "official"
+homepage = "https://bioconductor.org/packages/topGO/"
+manual = "https://bioconductor.org/packages/3.24/bioc/vignettes/topGO/inst/doc/topGO_manual.html"
+release_url = "https://bioconductor.org/packages/3.24/bioc/html/topGO.html"
+downloads = "https://bioconductor.org/packages/3.24/bioc/src/contrib/topGO_2.66.0.tar.gz"
+version = "2.66.0"
+license = "LGPL"
+citation = "Alexa A and Rahnenführer J. topGO: Enrichment Analysis for Gene Ontology. https://doi.org/10.18129/B9.bioc.topGO"
+
+[smoke]
+backend = "docker"
+timeout = 180
+exist = ["Rscript", "R", "sh", "bash"]
+test = ["Rscript --version && Rscript --help 2>&1 | grep -F 'Rscript'", "Rscript --vanilla /opt/topgo/smoke.R"]

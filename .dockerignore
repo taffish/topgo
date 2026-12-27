@@ -1,0 +1,6 @@
+*
+!docker/
+docker/*
+!docker/Dockerfile
+!docker/smoke.R
+!docker/NOTICE
