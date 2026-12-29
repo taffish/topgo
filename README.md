@@ -1,12 +1,41 @@
-# topGO for TAFFISH
+# topGO
 
-`taf-topgo` runs R scripts with [topGO 2.66.0](https://bioconductor.org/packages/3.24/bioc/html/topGO.html),
-the GO.db 3.24.0 ontology and Rgraphviz 2.58.0. The packaging version is
-**2.66.0-r1**. This standalone command uses the original R API and file formats.
+Use topGO in R to analyze Gene Ontology terms and draw graphs from gene mappings and scores.
 
-## Install and run
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-After this version is available in the Hub, run `taf update` and
+**TAFFISH Tool** · `topgo` · `2.66.0-r1` · [Upstream](https://bioconductor.org/packages/topGO/) · [TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install topgo 2.66.0-r1
+```
+
+## Quick Start
+
+Copy the graph example below into `plot.R` in a new writable directory. It uses synthetic scores and needs no external dataset.
+
+```sh
+taf-topgo-v2.66.0-r1 Rscript --vanilla plot.R
+```
+
+Open `example.pdf` and check for five boxed terms and their ancestors, eight nodes in total. This example tests rendering only.
+
+## Usage
+
+Use `Rscript --vanilla` before the script name and `readMappings` in R to load a local gene-to-GO mapping.
+
+### Install and run
+
+Run `taf update` and
 `taf install topgo 2.66.0-r1`. For a local checkout use `taf install --from .`
 with the matching local image or SIF. A first image download needs network
 access. Once cached, the local mapping and graph examples work offline.
@@ -31,7 +60,7 @@ or leave an expression for the shell to interpret. Use trusted input, retain
 the inner quotes shown here, inspect `--compile` and put complex R code in a
 script. Arguments following that script reach `commandArgs(trailingOnly=TRUE)`.
 
-### Script paths and workspace files
+#### Script paths and workspace files
 
 Even with correct shell quoting, R 4.6.2 decodes `~+~`, `~n~` and `~t~` as a
 space, newline and tab, respectively. This affects script paths passed to
@@ -49,7 +78,7 @@ In R and Rscript, `--no-echo` implies `--no-save`. After `--vanilla`,
 Use a fresh directory. To skip automatic saving, put `--no-save` last among
 the R options, before the script or `-e`.
 
-## A first graph
+### A first graph
 
 Save the following as `plot.R` in a new writable directory. The identifiers
 and scores are artificial. The example exercises rendering only.
@@ -91,7 +120,7 @@ the return status, page count and labels before replacing previous results.
 R uses temporary scratch space. No separate download helper or persistent
 database cache is needed for these local operations.
 
-## Capabilities
+### Capabilities
 
 | Task | Native interface | Scope |
 | --- | --- | --- |
@@ -113,7 +142,33 @@ During package loading, the R dependency stack can report that the optional
 `otelsdk` package is absent. The graph path needs no telemetry collector.
 Check the process status and the graph itself.
 
-## Choosing a backend
+### TAFFISH help
+
+```sh
+taf-topgo-v2.66.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+A local mapping file has no header. Each line contains one identifier, a tab and comma-separated GO IDs. Use a fresh PDF path: R can replace a file as soon as it opens and leave it blank if plotting fails.
+
+## Technical Details
+
+Release: [v2.66.0-r1](https://github.com/taffish/topgo/tree/v2.66.0-r1) · [Package manifest](https://github.com/taffish/topgo/blob/65613054cb66c253a2c0ea60084dacf8c298e662/taffish.toml) · Image: `ghcr.io/taffish/topgo:2.66.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`taf-topgo` runs R scripts with [topGO 2.66.0](https://bioconductor.org/packages/3.24/bioc/html/topGO.html),
+the GO.db 3.24.0 ontology and Rgraphviz 2.58.0. The packaging version is
+**2.66.0-r1**. This standalone command uses the original R API and file formats.
+
+</details>
+
+<details>
+<summary>Choosing a backend</summary>
 
 Set `TAFFISH_CONTAINER_BACKEND` to `docker`, `podman` or `apptainer`.
 For example, use `TAFFISH_CONTAINER_BACKEND=podman taf-topgo -- --version`.
@@ -134,7 +189,15 @@ the PDF labels, ancestors and edges in each drawing. Larger mappings can
 require substantially more memory and a larger plotting device. The example
 is a software check and gives no estimate of performance on real datasets.
 
-## Reproducibility and attribution
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: LGPL.
+
+### Reproducibility and attribution
 
 The versioned image is `ghcr.io/taffish/topgo:2.66.0-r1`. The build uses the
 official Bioconductor 3.24 image with R 4.6.2. It takes only required R
@@ -160,3 +223,7 @@ including its warranty disclaimer. The unmodified
 [GO.db package](https://bioconductor.org/packages/3.24/data/annotation/html/GO.db.html)
 records GO source date 2026-10-19. Follow the
 [GO citation policy](https://geneontology.org/docs/go-citation-policy/).
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
