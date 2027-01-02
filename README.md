@@ -2,9 +2,14 @@
 
 Use topGO in R to analyze Gene Ontology terms and draw graphs from gene mappings and scores.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+topGO is developed by the [topGO project](https://bioconductor.org/packages/topGO/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `topgo` · `2.66.0-r1` · [Upstream](https://bioconductor.org/packages/topGO/) · [TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `topgo` · `2.66.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/topgo) and [GHCR](https://github.com/taffish/topgo/pkgs/container/topgo).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
