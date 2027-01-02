@@ -8,7 +8,7 @@ topGO is developed by the [topGO project](https://bioconductor.org/packages/topG
 
 **TAFFISH Tool** · `topgo` · `2.66.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/topgo/2.66.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/topgo) and [GHCR](https://github.com/taffish/topgo/pkgs/container/topgo).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
